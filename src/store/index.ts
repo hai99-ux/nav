@@ -2,7 +2,6 @@
 // Copyright @ 2018-present xiejiahe. All rights reserved.
 // See https://github.com/liuzi6612/nav
 import { signal, computed } from '@angular/core'
-import dbJson from '../../data/db.json'
 import searchJson from '../../data/search.json'
 import settingsJson from '../../data/settings.json'
 import tagJson from '../../data/tag.json'
@@ -43,9 +42,8 @@ export const tagMap = computed<ITagProp>(() => {
 
 export const internal = signal<InternalProps>(internalJson)
 
-export const navs = signal<INavProps[]>(
-  isSelfDevelop ? [] : (dbJson as INavProps[]),
-)
+// 导航数据为独立静态资源，运行时由 getNavs() 拉取，不再打包进 JS
+export const navs = signal<INavProps[]>([])
 
 export const component = signal<IComponentProps>(
   isSelfDevelop ? { zoom: 1, components: [] } : componentJson,

@@ -37,6 +37,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "db.json",
+                "input": "data",
+                "output": "/data"
               }
             ],
             "styles": ["src/styles.scss"],

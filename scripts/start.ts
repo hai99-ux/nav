@@ -3,6 +3,7 @@
 // See https://github.com/liuzi6612/nav
 
 import fs from 'fs'
+import path from 'path'
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc.js'
 import timezone from 'dayjs/plugin/timezone.js'
@@ -510,6 +511,21 @@ const main = async () => {
     fs.writeFileSync(PATHS.settings, JSON.stringify(settings), {
       encoding: 'utf-8',
     })
+  }
+
+  // 生成后台专用 antd 样式（table/tabs/radio），随 system 路由懒加载，不进首屏 CSS
+  {
+    const sysStyles = ['table', 'tabs', 'radio']
+      .map((c) =>
+        fs.readFileSync(
+          path.resolve('node_modules', 'ng-zorro-antd', c, 'style', 'index.css'),
+          'utf-8',
+        ),
+      )
+      .join('\n')
+    const outDir = path.resolve('public', 'styles')
+    fs.mkdirSync(outDir, { recursive: true })
+    fs.writeFileSync(path.join(outDir, 'system-antd.css'), sysStyles)
   }
 
   const { userViewCount, loginViewCount } = getWebCount(db)

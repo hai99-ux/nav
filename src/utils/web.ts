@@ -14,6 +14,8 @@ import { queryString, getClassById } from './index'
 import { $t } from 'src/locale'
 import { filterLoginData, dfsNavs } from './pureUtils'
 
+let dbLoaded = false
+
 export async function getNavs() {
   if (isSelfDevelop) {
     return
@@ -22,6 +24,16 @@ export async function getNavs() {
     navs.set(navsData)
     event.emit('WEB_FINISH')
     window.__FINISHED__ = true
+  }
+  // 静态部署：导航数据为独立静态资源，运行时拉取（不打包进 JS）
+  if (!dbLoaded) {
+    try {
+      const res = await fetch('data/db.json')
+      navs.set(await res.json())
+      dbLoaded = true
+    } catch (error) {
+      console.error('加载导航数据失败:', error)
+    }
   }
   const data = filterLoginData(navs(), isLogin)
   if (!isLogin) {

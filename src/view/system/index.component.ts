@@ -59,6 +59,16 @@ export default class SystemComponent {
     // 解决暗黑模式部分样式不正确问题，后台没有暗黑
     removeDark()
 
+    // 懒加载后台专用样式（table/tabs/radio），避免进入首屏 CSS
+    const sysCssId = 'system-antd-css'
+    if (!document.getElementById(sysCssId)) {
+      const sysCss = document.createElement('link')
+      sysCss.id = sysCssId
+      sysCss.rel = 'stylesheet'
+      sysCss.href = 'styles/system-antd.css'
+      document.head.appendChild(sysCss)
+    }
+
     this.router.events.subscribe((event: any) => {
       if (event instanceof NavigationStart) {
         this.pageLoading = true
