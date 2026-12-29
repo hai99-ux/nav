@@ -4,6 +4,9 @@ on:
     branches:
       - master
       - main
+permissions:
+  contents: write
+  pages: write
 jobs:
   build:
     runs-on: ubuntu-latest

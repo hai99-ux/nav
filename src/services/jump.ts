@@ -41,7 +41,8 @@ export class JumpService {
     if (self) {
       window.open(url.slice(1), '_self')
     } else {
-      window.open(url)
+      // 安全修复：noopener 防止新页面反向控制本页（钓鱼跳转）
+      window.open(url, '_blank', 'noopener')
     }
   }
 }
