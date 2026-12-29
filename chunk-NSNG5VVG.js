@@ -1,0 +1,1 @@
+import{d as s}from"./chunk-R5DCNTID.js";import{$a as r,ob as n,wb as a}from"./chunk-BM47MADS.js";var o=class e{constructor(i){this.sanitized=i}transform(i){let t=this.sanitized.sanitize(r.HTML,i);return this.sanitized.bypassSecurityTrustHtml(t??"")}static \u0275fac=function(t){return new(t||e)(n(s,16))};static \u0275pipe=a({name:"safeHtml",type:e,pure:!0})};export{o as a};
